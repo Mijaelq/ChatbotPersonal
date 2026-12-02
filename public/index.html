@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuaderno Markdown</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Cuaderno Markdown</h1>
+    <p>Sesión local</p>
+  </header>
+  <main class="workspace">
+    <aside class="panel notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Tus notas</h2>
+      <p id="notes-empty">Todavía no hay notas cargadas.</p>
+      <ul id="notes"></ul>
+      <form id="upload">
+        <label for="files">Archivos Markdown</label>
+        <input id="files" type="file" accept=".md" multiple required>
+        <button>Cargar notas</button>
+      </form>
+      <p id="notes-status" role="status"></p>
+      <p id="notes-error" role="alert"></p>
+      <button id="reload-notes" type="button" hidden>Reintentar conexión</button>
+    </aside>
+    <section class="panel chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Conversación</h2>
+      <p id="welcome">Carga una nota <code>.md</code> para hacer preguntas sobre su contenido.</p>
+      <div id="messages" role="log" aria-label="Mensajes"></div>
+      <form id="ask">
+        <label for="question">Tu pregunta</label>
+        <div class="composer">
+          <input id="question" type="text" maxlength="2000" placeholder="Escribe una pregunta" required disabled>
+          <button id="send" disabled>Enviar</button>
+        </div>
+      </form>
+      <p id="chat-status" role="status"></p>
+      <p id="chat-error" role="alert"></p>
+    </section>
+  </main>
+</body>
+</html>
